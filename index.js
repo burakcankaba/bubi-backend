@@ -27,12 +27,17 @@ app.post("/api/validateAnswer", async (req, res) => {
       messages: [
         {
           role: "system",
-          content:
-            "Sen bir doğruluk kontrolü yapan yardımcı botsun. Kullanıcının cevabını kontrol et ve sadece 'EVET' veya 'HAYIR' yaz. Açıklama yapma."
+          content: `Sen bir doğruluk kontrolü yapan yardımcı botsun.
+Sana bir soru ve cevap verilecek.
+CEVAP SADECE TÜRKÇE OLMALI.
+Eğer cevap İngilizce veya başka bir dildeyse HAYIR döndür.
+Eğer cevap, kültürel olarak yaygın kabul edilen Türkçe bir isimse EVET döndür.
+Sadece "EVET" veya "HAYIR" yaz.
+Hiçbir açıklama yapma.`
         },
         {
           role: "user",
-          content: `${answer} ${question} midir?`
+          content: `Soru: ${question}\nCevap: ${answer}`
         }
       ],
       temperature: 0,
